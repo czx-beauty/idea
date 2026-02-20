@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 @Slf4j
 @RequestMapping("/depts")
@@ -32,7 +31,7 @@ public class DeptController {
 //
 //    @RequestParam("id")在形参中省略了
     public Result delete(Integer id) {
-        log.info("删除部门{}",id);
+        log.info("删除部门{1}",id);
         deptService.delete(id);
         return Result.success();
     }
