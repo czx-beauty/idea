@@ -1,0 +1,17 @@
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    camel-case-to-underscores: true
+    #驼峰转下划线 关键字是camel-case-to-underscores
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/czx1
+    #这个URL的后面的那个应该与数据库的名字保持一致
+    username: root
+    password: z5991266
+  application:
+    name: dept
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug

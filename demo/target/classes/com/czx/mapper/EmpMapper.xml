@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.czx.mapper.EmpMapper">
+    <insert id="save">
+        insert into emp(username,name,gender,phone,job,salary,image,entry_date) values (#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate})
+    </insert>
+    <update id="update">
+        update emp set username=#{username},name=#{name},gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},image=#{image},entry_date=#{entryDate},update_time=#{updateTime} where id=#{id}
+    </update>
+    <delete id="delete">
+        delete from emp
+        <where> id in
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        </where>
+    </delete>
+    <select id="getsep" resultType="com.czx.uuu.Emp">
+        select * from emp e <where>
+        <if test="name!=null and name!=''">name like concat('%',#{name},'%')
+        </if>
+        <if test="gender!=null">and gender=#{gender}
+        </if>
+        <if test="begin!=null and end!=null">
+            and e.updatetime between #{begin} and #{end}
+        </if>
+        </where>
+        order by e.update_time desc
+    </select>
+    <resultMap id="empExpr" type="com.czx.uuu.Emp">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="phone" column="phone"/>
+        <result property="job" column="job"/>
+        <result property="salary" column="salary"/>
+        <result property="image" column="image"/>
+        <result property="entryDate" column="entry_date"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="empExpr" ofType="com.czx.uuu.EmpExpr">
+            <id property="id" column="ee_id"/>
+            <result property="company" column="ee_company"/>
+            <result property="job" column="ee_job"/>
+            <result property="begin" column="ee_begin"/>
+            <result property="end" column="ee_end"/>
+        </collection>
+    </resultMap>
+    <select id="findone" resultMap="empExpr">
+/*resultType是自动封装 应该用resultMap手动封装*/
+        select e.*,
+            ee.id ee_id,
+            ee. company ee_company,
+               ee. job ee_job,
+               ee. begin ee_begin,
+               ee. end ee_end,
+               ee. emp_id ee_empid from emp e left join emp_expr ee on e.id=ee.emp_id where e.id=#{id}
+    </select>
+
+</mapper>
